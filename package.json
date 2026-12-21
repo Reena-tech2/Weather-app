@@ -1,0 +1,26 @@
+{
+  "name": "weatherapp",
+  "version": "1.0.0",
+  "description": "responsive weather application built with HTML, CSS, JavaScript, Node.js and Express. It uses the OpenWeather API to display real-time weather information.",
+  "main": "script.js",
+  "scripts": {
+    "start": " node ./server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Reena-tech2/Weather-app.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Reena-tech2/Weather-app/issues"
+  },
+  "homepage": "https://github.com/Reena-tech2/Weather-app#readme",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  }
+}

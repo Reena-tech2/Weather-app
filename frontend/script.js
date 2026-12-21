@@ -22,22 +22,24 @@ const getweather = async (cityName) => {
   submitBtn.textContent = "Loading...";
   try {
     const response = await fetch(
-      `https://api.openweathermap.org/data/2.5/weather?q=${cityName}&appid=${API_key}&units=metric`,
+      `http://localhost:8080/api/weather?city=${cityName}`,
     );
+    console.log("Response received:", response.status);
     if (!response.ok) {
+      
       throw new Error("Fetched failed");
     }
     const weather = await response.json();
-    const main = weather.weather[0].main;
-    const description = weather.weather[0].description;
-    const city = weather.name;
-    const temp = weather.main.temp;
-    const icon = weather.weather[0].icon;
+    const main =weather.data.main;
+    const description = weather.data.description;
+    const city = weather.data.city;
+    const temp = weather.data.temp;
+    const icon = weather.data.icon;
     weatherIcon.src = `https://openweathermap.org/img/wn/${icon}@2x.png`;
     weatherIcon.alt = main;
-    const humidity = weather.main.humidity;
-    const windSpeed = weather.wind.speed;
-    const feelsLike = weather.main.feels_like;
+    const humidity = weather.data.humidity;
+    const windSpeed =weather.data.windSpeed;
+    const feelsLike = weather.data.feelsLike;
 
     weatherDiv.innerHTML = `
      <h2>The temprature in ${city} is ${temp}°C with ${description}</h2>
